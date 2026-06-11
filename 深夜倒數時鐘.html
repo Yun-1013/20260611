@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>動態數字時鐘</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1e293b;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .clock-box {
+            background: #334155;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        .title {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .clock {
+            font-size: 60px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+        }
+
+        .countdown {
+            font-size: 40px;
+            color: #38bdf8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="clock-box">
+
+        <h1>動態數字時鐘</h1>
+
+        <div class="title">現在時間</div>
+        <div id="clock" class="clock">
+            00:00:00
+        </div>
+
+        <div class="title">距離午夜還有</div>
+        <div id="countdown" class="countdown">
+            00:00:00
+        </div>
+
+    </div>
+
+    <script>
+
+        const clock = document.querySelector("#clock");
+        const countdown = document.querySelector("#countdown");
+
+        function updateClock() {
+
+            const now = new Date();
+
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            const second = now.getSeconds();
+
+            const h = String(hour).padStart(2, "0");
+            const m = String(minute).padStart(2, "0");
+            const s = String(second).padStart(2, "0");
+
+            clock.textContent = `${h}:${m}:${s}`;
+
+            const midnight = new Date();
+
+            midnight.setDate(midnight.getDate() + 1);
+            midnight.setHours(0, 0, 0, 0);
+
+            const diff = midnight - now;
+
+            const remainHour =
+                Math.floor(diff / (1000 * 60 * 60));
+
+            const remainMinute =
+                Math.floor(
+                    (diff % (1000 * 60 * 60))
+                    / (1000 * 60)
+                );
+
+            const remainSecond =
+                Math.floor(
+                    (diff % (1000 * 60))
+                    / 1000
+                );
+
+            countdown.textContent =
+                `${String(remainHour).padStart(2, '0')}:${String(remainMinute).padStart(2, '0')}:${String(remainSecond).padStart(2, '0')}`;
+
+        }
+
+        updateClock();
+
+        setInterval(updateClock, 1000);
+
+    </script>
+
+</body>
+
+</html>
